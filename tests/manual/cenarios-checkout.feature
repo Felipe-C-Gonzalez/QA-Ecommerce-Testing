@@ -70,3 +70,17 @@ Funcionalidade: Checkout na aplicação SauceDemo
         Dado que o usuário inicia o checkout com o produto "Sauce Labs Backpack" no carrinho
         Quando clica no botão "Cancel"
         Então deve ser direcionado para a página "Your Cart"
+
+    @CT-051
+    Cenário: Continuar o checkout após limpar a mensagem de erro
+        Dado que o usuário inicia o checkout com o produto "Sauce Labs Backpack" no carrinho
+        Quando clica no botão "Continue" sem preencher os campos
+        Então deve ser exibida a mensagem "Error: First Name is required"
+        Quando clica no ícone de fechamento da mensagem
+        Então a mensagem de erro não deve mais ser exibida
+        E os indicadores de erro dos campos devem ser removidos
+        Quando informa o First Name "João"
+        E informa o Last Name "Testes"
+        E informa o Zip/Postal Code "31000000"
+        E clica no botão "Continue"
+        Então deve ser direcionado para a página "Checkout: Overview"

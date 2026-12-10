@@ -52,10 +52,21 @@ Funcionalidade: Login na aplicação SauceDemo
     Então deve exibir a mensagem de erro "Epic sadface: Sorry, this user has been locked out."
 
   @CT-008
-  Cenário: Fechar mensagem de erro do login
+  Cenário: Fechar mensagem de erro do login mantendo os dados preenchidos
     Dado que o usuário acessa a página de login
     Quando informa o usuário "standard_user" e a senha "123"
     E clica no botão "Login"
     Então deve ser exibida a mensagem de erro "Epic sadface: Username and password do not match any user in this service"
     Quando clica no ícone de fechamento da mensagem
     Então a mensagem de erro não deve mais ser exibida
+    E os campos Username e Password devem permanecer preenchidos com os valores informados
+
+  @CT-050
+  Cenário: Realizar login com sucesso após exibição de mensagem de erro
+    Dado que o usuário acessa a página de login
+    Quando informa o usuário "standard_user" e a senha "123"
+    E clica no botão "Login"
+    Então deve ser exibida a mensagem de erro "Epic sadface: Username and password do not match any user in this service"
+    Quando informa novamente o usuário "standard_user" e a senha "secret_sauce"
+    E clica no botão "Login"
+    Então deve ser direcionado para a página de produtos
