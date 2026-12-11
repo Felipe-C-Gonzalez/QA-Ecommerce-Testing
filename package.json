@@ -1,0 +1,27 @@
+{
+  "name": "qa-ecommerce-testing",
+  "version": "1.0.0",
+  "description": "Este projeto foi criado para praticar atividades do dia a dia de um profissional de QA, utilizando uma aplicação de comércio eletrônico como ambiente de testes.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Felipe-C-Gonzalez/QA-Ecommerce-Testing.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Felipe-C-Gonzalez/QA-Ecommerce-Testing/issues"
+  },
+  "homepage": "https://github.com/Felipe-C-Gonzalez/QA-Ecommerce-Testing#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12"
+  }
+}
