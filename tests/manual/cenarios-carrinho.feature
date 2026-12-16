@@ -71,3 +71,12 @@ Funcionalidade: Carrinho de compras na aplicação SauceDemo
     E acessa a página do carrinho
     Então os produtos "Sauce Labs Backpack" e "Sauce Labs Bolt T-Shirt" devem permanecer no carrinho
     E o indicador de quantidade do carrinho deve exibir "2"
+
+  @CT-052
+  Cenário: Acessar o checkout a partir do carrinho
+    Dado que o usuário está autenticado na aplicação
+    E possui pelo menos um produto no carrinho
+    E acessa a página Your Cart
+    Quando clica no botão Checkout
+    Então deve ser direcionado para a página Checkout: Your Information
+    
