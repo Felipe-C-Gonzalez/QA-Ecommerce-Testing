@@ -3,10 +3,12 @@ import { Locator, Page } from '@playwright/test';
 export class CartPage {
   private readonly cartItems: Locator;
   private readonly cartBadge: Locator;
+  private readonly buttonCheckout: Locator;
 
   constructor(page: Page) {
     this.cartItems = page.locator('.cart_item');
     this.cartBadge = page.locator('.shopping_cart_badge');
+    this.buttonCheckout = page.locator('[data-test="checkout"]');
   }
 
   getCartItem(productName: string): Locator {
@@ -27,5 +29,9 @@ export class CartPage {
         exact: true,
       })
       .click();
+  }
+
+  async goToCheckout(): Promise<void> {
+    await this.buttonCheckout.click();
   }
 }
