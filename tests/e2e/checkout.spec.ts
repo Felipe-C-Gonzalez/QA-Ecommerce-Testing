@@ -32,3 +32,12 @@ test('CT-031 - Validar mensagem de erro com os campos vazios', async ({ page }) 
     await expect(checkoutPage.getErrorIcons().nth(i)).toBeVisible();
   }
 });
+
+test('CT-034 - Continuar checkout com os campos obrigatórios preenchidos', async ({ page }) => {
+  await productsPage.addProductToCart('Sauce Labs Backpack');
+  await productsPage.goToCart();
+  await cartPage.goToCheckout();
+  await checkoutPage.fillCheckoutInformation('Joao', 'Testes', '31000000');
+  await expect(page.getByText('Checkout: Overview', { exact: true })).toBeVisible();
+  await expect(page).toHaveURL('https://www.saucedemo.com/checkout-step-two.html');
+});
