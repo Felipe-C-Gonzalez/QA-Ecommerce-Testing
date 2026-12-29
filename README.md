@@ -2,11 +2,13 @@
 
 ## Sobre o projeto
 
-Este projeto foi criado para praticar atividades do dia a dia de um profissional de QA, utilizando uma aplicação de comércio eletrônico como ambiente de testes.
+Este projeto foi desenvolvido para praticar atividades do dia a dia de um profissional de QA, utilizando uma aplicação de comércio eletrônico como ambiente de testes.
 
-O trabalho começou pelo reconhecimento da aplicação, elaboração de cenários de teste e execução de testes funcionais manuais. Também foram realizadas investigações exploratórias para observar comportamentos diferentes entre os usuários disponibilizados pela plataforma.
+O trabalho contempla o reconhecimento da aplicação, elaboração e execução de cenários de testes funcionais manuais, testes exploratórios e automação de testes End-to-End (E2E).
 
-A ideia é continuar desenvolvendo o projeto, avançando posteriormente para a automação de testes e testes de API.
+A automação foi desenvolvida com Playwright e TypeScript, utilizando o padrão Page Object Model (POM) para organizar os testes e facilitar a manutenção do código.
+
+O projeto também reúne evidências, registros de execução, documentação dos resultados e identificação de comportamentos inesperados encontrados durante as validações.
 
 ## Aplicação em teste
 
@@ -24,6 +26,7 @@ Até o momento, foram trabalhadas as seguintes atividades:
 - Registro de resultados e evidências.
 - Identificação e documentação de defeitos.
 - Investigação de desempenho utilizando Chrome DevTools.
+- Automação de testes funcionais End-to-End (E2E) com Playwright e TypeScript, utilizando Page Object Model (POM).
 
 ### Funcionalidades testadas
 
@@ -41,14 +44,30 @@ Até o momento, foram trabalhadas as seguintes atividades:
 Foram elaborados e executados 51 cenários de testes manuais.
 
 | Resultado | Quantidade |
-|---|---:|
-| Passou | 49 |
-| Falhou | 2 |
-| Bloqueado | 0 |
-| Pendente | 0 |
-| **Total** | **51** |
+| --------- | ---------: |
+| Passou    |         49 |
+| Falhou    |          2 |
+| Bloqueado |          0 |
+| Pendente  |          0 |
+| **Total** |     **51** |
 
 As duas falhas estão relacionadas ao mesmo problema visual na apresentação da mensagem de erro do login, documentado no Jira.
+
+## Resultados da automação E2E
+
+A primeira suíte de automação foi planejada com 11 cenários selecionados estrategicamente. Durante a implementação, 1 cenário (CT-052) foi removido por duplicidade de cobertura com o CT-031, resultando em 10 testes automatizados.
+
+A execução da suíte no Chromium, realizada em 29/12/2026, apresentou os seguintes resultados:
+
+| Resultado           | Quantidade |
+| ------------------- | ---------: |
+| Aprovados           |         10 |
+| Falhas              |          0 |
+| **Total executado** |     **10** |
+
+**Taxa de aprovação: 100%.**
+
+Os detalhes da implementação, dos cenários e da execução serão apresentados na documentação técnica da automação.
 
 ## Testes exploratórios
 
@@ -71,16 +90,18 @@ Os resultados e as observações estão documentados no registro de testes explo
 - **Git e GitHub:** controle de versão e armazenamento do projeto.
 - **VS Code:** edição dos arquivos e organização da documentação.
 - **Chrome DevTools:** inspeção da aplicação e investigação de desempenho.
+- **Playwright:** execução dos testes automatizados End-to-End (E2E).
+- **TypeScript:** linguagem utilizada no desenvolvimento dos testes.
+- **ESLint:** análise estática e identificação de possíveis problemas no código.
+- **Prettier:** padronização e formatação do código.
 
 ## Próximas etapas
 
-O projeto continuará evoluindo com atividades voltadas à automação e aos testes de API.
+O projeto continuará evoluindo com atividades voltadas ao aprimoramento da automação e à exploração de testes de API.
 
-Tecnologias previstas:
+Tecnologia prevista:
 
-- **Playwright:** automação de testes E2E.
-- **TypeScript:** desenvolvimento dos testes automatizados.
-- **Postman:** testes de API.
+- **Postman:** estudo e execução de testes de API.
 
 ## Estrutura do projeto
 
@@ -88,28 +109,45 @@ Tecnologias previstas:
 QA-Ecommerce-Testing/
 │
 ├── docs/
+│   ├── automacao-e2e.md
 │   ├── reconhecimento-aplicacao.md
 │   └── relatorio-final-testes.md
 │
 ├── evidence/
-│   ├── Evidências dos testes funcionais
-│   └── Evidências dos testes exploratórios
+│   └── Evidências dos testes funcionais e exploratórios
 │
 ├── tests/
-│   ├── manual/
-│   │   ├── cenarios-login.feature
-│   │   ├── cenarios-produtos.feature
-│   │   ├── cenarios-carrinho.feature
-│   │   ├── cenarios-checkout.feature
-│   │   ├── cenarios-overview.feature
-│   │   ├── cenarios-complete.feature
-│   │   ├── registro-execucao-testes.md
-│   │   └── registro-testes-exploratorios.md
+│   ├── e2e/
+│   │   ├── pages/
+│   │   │   ├── CartPage.ts
+│   │   │   ├── CheckoutOverviewPage.ts
+│   │   │   ├── CheckoutPage.ts
+│   │   │   ├── LoginPage.ts
+│   │   │   └── ProductsPage.ts
+│   │   │
+│   │   ├── cart.spec.ts
+│   │   ├── checkout.spec.ts
+│   │   ├── checkout-finalization.spec.ts
+│   │   ├── login.spec.ts
+│   │   └── products.spec.ts
 │   │
-│   ├── api/
-│   │
-│   └── e2e/
+│   └── manual/
+│       ├── cenarios-carrinho.feature
+│       ├── cenarios-checkout.feature
+│       ├── cenarios-complete.feature
+│       ├── cenarios-login.feature
+│       ├── cenarios-overview.feature
+│       ├── cenarios-produtos.feature
+│       ├── registro-execucao-testes.md
+│       └── registro-testes-exploratorios.md
 │
+├── .gitignore
+├── .prettierrc.json
+├── eslint.config.mjs
+├── package.json
+├── package-lock.json
+├── playwright.config.ts
+├── tsconfig.json
 └── README.md
 ```
 
