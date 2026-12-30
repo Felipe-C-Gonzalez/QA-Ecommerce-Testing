@@ -102,9 +102,13 @@ Os resultados e as observações estão documentados em `tests/manual/registro-t
 - **ESLint:** análise estática e identificação de possíveis problemas no código.
 - **Prettier:** padronização e formatação do código.
 
-## Próximas etapas
+## Status do projeto
 
-A próxima etapa do projeto será trabalhar com testes de API, utilizando Postman para estudar e executar validações de serviços e endpoints.
+O escopo definido para este projeto foi concluído, contemplando o reconhecimento da aplicação, os testes funcionais manuais, as investigações exploratórias, a automação E2E e a documentação dos resultados.
+
+O defeito SCRUM-8 permanece registrado no Jira, com status Em análise. Como a aplicação é de terceiros e não temos acesso ao seu código-fonte, não foi possível implementar uma correção.
+
+Os testes de API não fazem parte deste projeto e serão desenvolvidos separadamente, em um novo repositório.
 
 ## Estrutura do projeto
 
