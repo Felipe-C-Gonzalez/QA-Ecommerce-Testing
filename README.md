@@ -17,7 +17,7 @@ O projeto também reúne evidências, registros de execução, documentação do
 
 ## Escopo do projeto
 
-Até o momento, foram trabalhadas as seguintes atividades:
+Foram realizadas as seguintes atividades:
 
 - Reconhecimento e análise das funcionalidades da aplicação.
 - Elaboração de cenários de testes utilizando Gherkin.
@@ -27,6 +27,7 @@ Até o momento, foram trabalhadas as seguintes atividades:
 - Identificação e documentação de defeitos.
 - Investigação de desempenho utilizando Chrome DevTools.
 - Automação de testes funcionais End-to-End (E2E) com Playwright e TypeScript, utilizando Page Object Model (POM).
+- Configuração de ferramentas de análise estática e padronização de código com ESLint e Prettier.
 
 ### Funcionalidades testadas
 
@@ -41,21 +42,25 @@ Até o momento, foram trabalhadas as seguintes atividades:
 
 ## Resultados dos testes funcionais
 
-Foram elaborados e executados 51 cenários de testes manuais.
+Foram elaborados e executados 52 cenários de testes manuais.
 
 | Resultado | Quantidade |
 | --------- | ---------: |
-| Passou    |         49 |
+| Passou    |         50 |
 | Falhou    |          2 |
 | Bloqueado |          0 |
 | Pendente  |          0 |
-| **Total** |     **51** |
+| **Total** |     **52** |
 
-As duas falhas estão relacionadas ao mesmo problema visual na apresentação da mensagem de erro do login, documentado no Jira.
+**Taxa de aprovação: 96,15%.**
+
+As duas falhas estão relacionadas ao mesmo problema visual na apresentação da mensagem de erro do login, documentado no Jira como SCRUM-8, atualmente em análise.
 
 ## Resultados da automação E2E
 
 A primeira suíte de automação foi planejada com 11 cenários selecionados estrategicamente. Durante a implementação, 1 cenário (CT-052) foi removido por duplicidade de cobertura com o CT-031, resultando em 10 testes automatizados.
+
+O CT-052 foi executado e aprovado nos testes manuais, mas não foi incluído na suíte automatizada.
 
 A execução da suíte no Chromium, realizada em 29/12/2026, apresentou os seguintes resultados:
 
@@ -67,7 +72,9 @@ A execução da suíte no Chromium, realizada em 29/12/2026, apresentou os segui
 
 **Taxa de aprovação: 100%.**
 
-Os detalhes da implementação, dos cenários e da execução serão apresentados na documentação técnica da automação.
+Os detalhes da implementação, dos cenários e da execução estão disponíveis em `docs/automacao-e2e.md`.
+
+A execução foi validada no Chromium. Firefox e WebKit não foram validados devido a limitações do ambiente Windows utilizado no projeto.
 
 ## Testes exploratórios
 
@@ -82,7 +89,7 @@ Durante essas investigações foram observadas inconsistências funcionais, prob
 
 Para analisar o carregamento da página de produtos, utilizei o Chrome DevTools e comparei os resultados de LCP entre o usuário padrão e o usuário `performance_glitch_user`.
 
-Os resultados e as observações estão documentados no registro de testes exploratórios.
+Os resultados e as observações estão documentados em `tests/manual/registro-testes-exploratorios.md`.
 
 ## Ferramentas utilizadas
 
@@ -97,11 +104,7 @@ Os resultados e as observações estão documentados no registro de testes explo
 
 ## Próximas etapas
 
-O projeto continuará evoluindo com atividades voltadas ao aprimoramento da automação e à exploração de testes de API.
-
-Tecnologia prevista:
-
-- **Postman:** estudo e execução de testes de API.
+A próxima etapa do projeto será trabalhar com testes de API, utilizando Postman para estudar e executar validações de serviços e endpoints.
 
 ## Estrutura do projeto
 
